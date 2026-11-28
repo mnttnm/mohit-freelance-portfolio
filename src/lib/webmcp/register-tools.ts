@@ -18,9 +18,11 @@ import {
   PREPARED_INQUIRY_KEY,
   PERSONALIZED_VIEW_KEY,
   TAKEAWAY_DRAFT_KEY,
+  parsePreparedInquiry,
   savePersonalizedView,
   savePreparedInquiry,
 } from './session';
+import { identityTerms, redactTakeawayInput } from './redact';
 import { buildPersonalizedViewState, buildPreparedInquiryState } from './state';
 import {
   createPersonalizedViewSchema,
@@ -63,6 +65,18 @@ function mapExecutionError(error: unknown) {
     error instanceof Error ? error.message : 'The action could not be completed.',
     true,
   );
+}
+
+/** Name and email the visitor has given this tab, via a prepared inquiry or the contact form. */
+function knownVisitorIdentityTerms() {
+  const inquiry = parsePreparedInquiry(sessionStorage.getItem(PREPARED_INQUIRY_KEY));
+  const field = (selector: string) => document.querySelector<HTMLInputElement>(selector)?.value ?? '';
+  return [
+    ...new Set([
+      ...identityTerms({ name: inquiry?.name, email: inquiry?.email }),
+      ...identityTerms({ name: field('#studio-name'), email: field('#studio-email') }),
+    ]),
+  ].sort((a, b) => b.length - a.length);
 }
 
 function understandResult() {
@@ -176,14 +190,16 @@ export function createWebMcpTools(): WebMCP.ModelContextTool[] {
             'Ask the visitor to confirm that anyone with the unguessable link may view this takeaway.',
           );
         }
-        sessionStorage.setItem(TAKEAWAY_DRAFT_KEY, JSON.stringify(parsed.data));
+        // Redact before anything leaves the tab; the server redacts again before storing.
+        const payload = redactTakeawayInput(parsed.data, knownVisitorIdentityTerms());
+        sessionStorage.setItem(TAKEAWAY_DRAFT_KEY, JSON.stringify(payload));
         const response = await fetch('/api/takeaways', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Idempotency-Key': parsed.data.idempotencyKey,
           },
-          body: JSON.stringify(parsed.data),
+          body: JSON.stringify(payload),
           signal,
         });
         const result = await response.json().catch(() => null);

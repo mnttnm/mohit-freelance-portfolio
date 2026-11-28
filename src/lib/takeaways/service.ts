@@ -2,6 +2,7 @@ import { createHash, createHmac } from 'node:crypto';
 import { PORTFOLIO_CONTENT_VERSION } from '../../content/portfolio';
 import { getProject } from '../../content/projects';
 import type { SaveTakeawayInput } from '../webmcp/contracts';
+import { redactTakeawayInput } from '../webmcp/redact';
 import { TAKEAWAY_SCHEMA_VERSION, type TakeawayRecord } from './model';
 
 export class TakeawayInputError extends Error {
@@ -24,7 +25,8 @@ function normalizeText(value: string) {
 }
 
 export function normalizeTakeawayInput(input: SaveTakeawayInput): SaveTakeawayInput {
-  return {
+  // Public-by-link snapshots never store emails or phone numbers, whatever the agent sends.
+  return redactTakeawayInput({
     focus: normalizeText(input.focus),
     audience: input.audience ? normalizeText(input.audience) : undefined,
     projectIds: [...input.projectIds],
@@ -33,7 +35,7 @@ export function normalizeTakeawayInput(input: SaveTakeawayInput): SaveTakeawayIn
     format: input.format,
     confirmedPublic: input.confirmedPublic,
     idempotencyKey: input.idempotencyKey,
-  };
+  });
 }
 
 export function deriveTakeawayId(secret: string, idempotencyKey: string) {

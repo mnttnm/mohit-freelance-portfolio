@@ -86,3 +86,17 @@ describe('durable takeaways', () => {
     expect(record.projectSnapshots.every((project) => project.evidence.length <= 2)).toBe(true);
   });
 });
+
+describe('takeaway redaction (pinned counterexamples from the fake visitor agent)', () => {
+  it.each([
+    'Prepared for Priya (priya.992@acme.io).',
+    'Reach me at priya.992＠acme.io for founder follow-up.',
+    'Founder asked: priya.992​@acme.io',
+    'Call +1 (415) 555-0134 to discuss the dashboard.',
+  ])('never stores contact details: %s', (notes) => {
+    const input = normalizeTakeawayInput(goldenInput({ notes }));
+    const record = buildTakeawayRecord(input, { id: deriveTakeawayId(secret, input.idempotencyKey), baseUrl: 'https://mohittater.in' });
+    expect(record.notes).toContain('[hidden]');
+    expect(record.notes).not.toMatch(/acme|555-0134/);
+  });
+});

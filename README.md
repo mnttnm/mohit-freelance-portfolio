@@ -84,7 +84,10 @@ The existing contact form uses `RESEND_API_KEY`. `CONTACT_FROM_EMAIL`, `CONTACT_
 npm test
 npm run build
 npm audit --omit=dev
+npm run test:agent   # 10,000 generated founder journeys through all five tools
 ```
+
+`tests/webmcp/fake-visitor-agent.test.ts` is a property-based fake visitor agent. It generates founder personas, many of them hostile (prompt injection, junk input, emails hidden behind zero-width or fullwidth characters), and runs each one through all five tools, the real save endpoint, file storage and PDF renderer. It checks that nothing is ever sent, that unconfirmed saves write nothing, that only canonical evidence is cited, that results stay inside the budget and are deterministic, and that no email, phone number, or name the visitor gave the site reaches a public takeaway. `npm test` runs 300 journeys; set `FUZZ_SEED` and `FUZZ_PATH` from a failure report to replay it.
 
 The current suite covers tool discovery shape, strict contracts, deterministic relevance, weak-match honesty, personalized and inquiry state, contact-form prefill/clear behavior, public-link confirmation, idempotent takeaway persistence, and PDF generation.
 

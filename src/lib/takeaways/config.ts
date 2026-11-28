@@ -27,7 +27,7 @@ export function getTakeawayRepository(): TakeawayRepository {
       throw new Error('The file takeaway driver is limited to local development.');
     }
     return new FileTakeawayRepository(
-      join(process.cwd(), '.data', 'webmcp-takeaways'),
+      takeawayEnvironment('TAKEAWAY_FILE_ROOT') ?? join(process.cwd(), '.data', 'webmcp-takeaways'),
     );
   }
   if (driver === 'vercel-blob') {
