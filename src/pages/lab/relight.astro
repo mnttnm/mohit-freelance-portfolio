@@ -8,7 +8,7 @@ import RelightHero from '../../components/lab/RelightHero.astro';
 <Layout
   mono
   title="Relight (lab) | Mohit Tater"
-  description="Prototype: an interactive hero where you throw light at a dim product to relight it."
+  description="Prototype: throw the design, code and QA lights to build a product from a pencil sketch to shipped."
   robots="noindex, nofollow"
   agentExperience={false}
 >
@@ -18,14 +18,15 @@ import RelightHero from '../../components/lab/RelightHero.astro';
     <section class="lab-notes">
       <h2 class="lab-notes-title">Relight, a hero prototype</h2>
       <p>
-        A binary switch turned into a physical gesture: throw light at a dim, broken product and it comes back polished.
-        Pull the light back out on its cord to dim it again.
+        One person, three disciplines. Each light builds the next stage of a real product, Slicely: the sketch becomes a design,
+        the design becomes working code, QA checks it, and it ships.
       </p>
       <ul class="lab-notes-list">
-        <li><strong>Throw:</strong> drag the orb and flick it at the product. Or click it, or focus it and press Enter or Space.</li>
-        <li><strong>Turn off:</strong> grab the lit product or its cord and pull until the string snaps. Tapping the cord, or Enter on it, plays the pull.</li>
-        <li><strong>Colour:</strong> pick a light colour under the product, before or after you throw.</li>
-        <li><strong>Reduced motion:</strong> the scene becomes a static before and after; tap the orb or product to toggle.</li>
+        <li><strong>Throw:</strong> drag the glowing light and flick it at the product, or click it, or press Enter or Space on it.</li>
+        <li><strong>Start over:</strong> grab the product or its cord and pull until it snaps. Enter on the cord does it for you.</li>
+        <li><strong>Sound:</strong> off by default; the toggle sits in the top bar. Phones also get a light buzz on hits and snaps.</li>
+        <li><strong>Idle:</strong> new visitors see one demo throw, then the build finishes itself so the page is never left dark. Returning visitors start shipped.</li>
+        <li><strong>Reduced motion:</strong> no darkness and no flying light; the stage list under the product switches stages directly.</li>
       </ul>
     </section>
   </main>
@@ -35,7 +36,7 @@ import RelightHero from '../../components/lab/RelightHero.astro';
   .lab-notes {
     max-width: 720px;
     margin: 0 auto;
-    padding: var(--space-10) var(--site-container-padding);
+    padding: var(--space-8) var(--site-container-padding) var(--space-10);
     color: var(--color-text-body);
     font-size: var(--text-md);
   }
