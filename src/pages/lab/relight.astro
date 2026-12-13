@@ -1,0 +1,63 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+import RelightHero from '../../components/lab/RelightHero.astro';
+---
+
+<Layout
+  mono
+  title="Relight (lab) | Mohit Tater"
+  description="Prototype: an interactive hero where you throw light at a dim product to relight it."
+  robots="noindex, nofollow"
+  agentExperience={false}
+>
+  <main id="main">
+    <RelightHero />
+
+    <section class="lab-notes">
+      <h2 class="lab-notes-title">Relight, a hero prototype</h2>
+      <p>
+        A binary switch turned into a physical gesture: throw light at a dim, broken product and it comes back polished.
+        Pull the light back out on its cord to dim it again.
+      </p>
+      <ul class="lab-notes-list">
+        <li><strong>Throw:</strong> drag the orb and flick it at the product. Or click it, or focus it and press Enter or Space.</li>
+        <li><strong>Turn off:</strong> grab the lit product or its cord and pull until the string snaps. Tapping the cord, or Enter on it, plays the pull.</li>
+        <li><strong>Colour:</strong> pick a light colour under the product, before or after you throw.</li>
+        <li><strong>Reduced motion:</strong> the scene becomes a static before and after; tap the orb or product to toggle.</li>
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .lab-notes {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-10) var(--site-container-padding);
+    color: var(--color-text-body);
+    font-size: var(--text-md);
+  }
+
+  .lab-notes-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display-xs);
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+  }
+
+  .lab-notes-list {
+    margin-top: var(--space-4);
+    padding-left: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .lab-notes strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+</style>

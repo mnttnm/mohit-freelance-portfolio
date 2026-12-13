@@ -1,0 +1,995 @@
+---
+import { LIGHTS } from '../../scripts/relight/engine';
+
+// Chart bars: dim height / lit height / dim tilt. The dim set is deliberately
+// uneven so the "before" reads as broken, not just dark.
+const bars = [
+  { d: 34, l: 28, t: -5 },
+  { d: 62, l: 36, t: 3 },
+  { d: 18, l: 44, t: 0 },
+  { d: 48, l: 52, t: -8 },
+  { d: 26, l: 61, t: 4 },
+  { d: 40, l: 70, t: -2 },
+  { d: 12, l: 82, t: 6 },
+  { d: 30, l: 96, t: -4 },
+];
+---
+
+<section class="rl-hero" data-relight aria-labelledby="rl-title">
+  <div class="rl-room-dim" aria-hidden="true"></div>
+  <div class="rl-room-lit" data-rl-room-lit aria-hidden="true"></div>
+
+  <div class="rl-inner">
+    <header class="rl-top">
+      <a href="/" class="rl-logo" data-rl-light>Mohit Tater</a>
+      <span class="rl-tag" data-rl-light>Lab / Relight</span>
+      <a href="/" class="rl-back" data-rl-light>Back to site</a>
+    </header>
+
+    <div class="rl-grid">
+      <div class="rl-copy">
+        <div class="rl-eyebrow-row">
+          <p class="rl-eyebrow" data-rl-light>Design Engineer &amp; Product Partner</p>
+          <div class="rl-hand">
+            <button class="rl-orb" type="button" data-rl-orb aria-label="Throw the light at the product"></button>
+            <p class="rl-hint rl-hint--throw" aria-hidden="true">
+              Throw the light
+              <svg viewBox="0 0 40 24" width="40" height="24" fill="none" aria-hidden="true">
+                <path d="M2 4c12 0 26 4 34 16m0 0-1-7m1 7-7-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </p>
+          </div>
+        </div>
+
+        <h1 id="rl-title" class="rl-headline" data-rl-light>I ship products, end to end.</h1>
+        <p class="rl-subtext" data-rl-light>
+          Most products don&rsquo;t need more features. They need someone to turn the lights on. One partner, from first sketch to shipped.
+        </p>
+        <div class="rl-actions" data-rl-light>
+          <a href="https://cal.com/tatermohit/call-with-mohit-tater" class="rl-btn-primary">Book a call</a>
+          <a href="/projects" class="rl-btn-text">See my work <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <p class="rl-trust" data-rl-light>10+ years shipping <span aria-hidden="true">&middot;</span> 10K+ users across my tools</p>
+      </div>
+
+      <div class="rl-stage">
+        <div class="rl-slot" data-rl-slot>
+          <div class="rl-rig" data-rl-rig>
+            <div class="rl-product" data-rl-product aria-hidden="true">
+              <div class="rl-p-bar">
+                <span class="rl-p-dots"><i></i><i></i><i></i></span>
+                <span class="rl-p-url">shop.northwind.co/checkout</span>
+                <span class="rl-p-status">
+                  <span class="rl-p-spin"></span>
+                  <span class="rl-p-live">Live</span>
+                </span>
+              </div>
+
+              <div class="rl-p-body">
+                <div class="rl-p-item" style="--i: 0">
+                  <div class="rl-p-thumb">
+                    <span class="rl-p-broken">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M4 5h16v14H4zM4 15l5-5 4 4 2-2 5 5M15 9h.01" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><path d="M3 21 21 3" stroke="currentColor" stroke-width="1.5" /></svg>
+                    </span>
+                    <span class="rl-p-shot"></span>
+                  </div>
+                  <div class="rl-p-info">
+                    <span class="rl-swap rl-p-title"><span class="rl-d">product_title_FINAL(2)</span><span class="rl-l">Field Jacket</span></span>
+                    <span class="rl-swap rl-p-price"><span class="rl-d">$ &mdash;.&mdash;</span><span class="rl-l">$148</span></span>
+                    <span class="rl-p-cta" style="--i: 2"><span class="rl-swap"><span class="rl-d">Loading&hellip;</span><span class="rl-l">Add to cart</span></span></span>
+                  </div>
+                </div>
+
+                <div class="rl-p-stats">
+                  <div class="rl-p-metric" style="--i: 1">
+                    <span class="rl-p-label">Conversion</span>
+                    <span class="rl-p-value" data-rl-conv>0.8%</span>
+                    <span class="rl-swap rl-p-delta"><span class="rl-d">&#9660; 12% this week</span><span class="rl-l">&#9650; 5.7&times; this week</span></span>
+                  </div>
+                  <div class="rl-p-chart">
+                    {bars.map((b, i) => (
+                      <i style={`--d: ${b.d}%; --l: ${b.l}%; --t: ${b.t}deg; --i: ${i + 2}`}></i>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="rl-p-foot" style="--i: 4">
+                  <span class="rl-swap"><span class="rl-d">LCP 4.8s</span><span class="rl-l">LCP 0.6s</span></span>
+                  <span class="rl-swap"><span class="rl-d">A11y 58</span><span class="rl-l">A11y 100</span></span>
+                  <span class="rl-swap"><span class="rl-d">3 errors</span><span class="rl-l">0 errors</span></span>
+                </div>
+              </div>
+            </div>
+
+            <button class="rl-cord" type="button" data-rl-cord tabindex="-1" aria-label="Pull the cord to turn the light off"></button>
+            <p class="rl-hint rl-hint--pull" aria-hidden="true">
+              Pull to switch off
+              <svg viewBox="0 0 24 16" width="24" height="16" fill="none" aria-hidden="true">
+                <path d="M2 8h18m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </p>
+          </div>
+        </div>
+
+        <div class="rl-swatches" role="group" aria-label="Light colour">
+          <span class="rl-swatches-label" data-rl-light>Light</span>
+          {LIGHTS.map((light, i) => (
+            <button
+              type="button"
+              class="rl-swatch"
+              data-rl-swatch
+              aria-label={`${light.name} light`}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              style={`--sw: ${light.glow}`}
+            ></button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas class="rl-canvas" data-rl-canvas aria-hidden="true"></canvas>
+  <p class="rl-sr" data-rl-live aria-live="polite"></p>
+</section>
+
+<style>
+  /* design-system-exempt:start — the dark "room" and orb tint are decorative
+     scene art (Bucket B), not brand palette. */
+  @property --rl-tint {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #ffd08a;
+  }
+  @property --rl-ui {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #2b66c4;
+  }
+
+  .rl-hero {
+    --rl-room: #0e0e0c;
+    --rl-room-up: #1b1b18;
+    /* design-system-exempt:end */
+    --rl-spring: var(--ease-spring);
+    --rl-delay: 0ms;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100svh;
+    background: var(--rl-room);
+    color: var(--white-a60);
+    transition: --rl-tint 0.6s var(--ease-out), --rl-ui 0.6s var(--ease-out);
+  }
+
+  /* Critically damped-ish spring with a small overshoot (k=170, c=17). */
+  @supports (transition-timing-function: linear(0, 1)) {
+    .rl-hero {
+      --rl-spring: linear(0, 0.038, 0.129, 0.25, 0.384, 0.517, 0.641, 0.751, 0.843, 0.917, 0.973, 1.014, 1.041, 1.057, 1.064, 1.065, 1.061, 1.054, 1.046, 1.037, 1.028, 1.021, 1.014, 1.008, 1.004, 1.001, 0.998, 0.997, 0.996, 0.996, 0.997, 0.998, 0.999, 1);
+    }
+  }
+
+  /* ===== Rooms ===== */
+  .rl-room-dim,
+  .rl-room-lit {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .rl-room-dim {
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 40%, transparent 40%, var(--scrim-a60) 100%),
+      radial-gradient(ellipse 50% 50% at 72% 48%, var(--rl-room-up), var(--rl-room) 70%);
+  }
+
+  .rl-room-lit {
+    background:
+      radial-gradient(circle at var(--rl-px, 72%) var(--rl-py, 48%), color-mix(in srgb, var(--rl-tint) 42%, transparent) 0, transparent 46%),
+      radial-gradient(ellipse 80% 70% at 50% 45%, transparent 55%, var(--ink-a08) 100%),
+      var(--color-bg);
+    /* Soft leading edge so the flood reads as light, not a wipe. */
+    --rl-mask: radial-gradient(circle at var(--rl-x, 50%) var(--rl-y, 50%), black calc(var(--rl-r, 0px) - 140px), transparent var(--rl-r, 0px));
+    -webkit-mask-image: var(--rl-mask);
+    mask-image: var(--rl-mask);
+  }
+
+  .rl-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .rl-inner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--site-container-max);
+    margin: 0 auto;
+    padding: 0 var(--site-container-padding);
+  }
+
+  /* ===== Light-reactive text ===== */
+  /* Every [data-rl-light] element fades on its own --rl-delay, set from its
+     distance to the impact, so the light visibly travels across the page. */
+  [data-rl-light] {
+    transition:
+      color 0.6s var(--ease-out) var(--rl-delay),
+      background-color 0.6s var(--ease-out) var(--rl-delay),
+      text-shadow 0.8s var(--ease-out) var(--rl-delay);
+  }
+
+  .rl-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    height: 64px;
+  }
+
+  .rl-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-xl);
+    letter-spacing: -0.01em;
+    color: var(--white-a60);
+    text-decoration: none;
+  }
+
+  .rl-tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white-a40);
+  }
+
+  .rl-back {
+    margin-left: auto;
+    font-size: var(--text-sm);
+    color: var(--white-a40);
+    text-decoration: none;
+  }
+
+  .rl-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: center;
+    min-height: calc(100svh - 64px);
+    padding-bottom: var(--space-8);
+  }
+
+  .rl-copy {
+    position: relative;
+  }
+
+  .rl-eyebrow-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+
+  .rl-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white-a40);
+  }
+
+  .rl-headline {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-display-xl);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--white-a60);
+    margin-bottom: var(--space-6);
+    max-width: 720px;
+  }
+
+  .rl-subtext {
+    font-size: var(--text-xl);
+    line-height: 1.7;
+    color: var(--white-a40);
+    max-width: 560px;
+    margin-bottom: var(--space-8);
+  }
+
+  .rl-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    margin-bottom: var(--space-8);
+  }
+
+  .rl-btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: var(--radius-sm);
+    background: var(--white-a08);
+    color: var(--white-a40);
+    font-size: var(--text-md);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.6s var(--ease-out) var(--rl-delay),
+      color 0.6s var(--ease-out) var(--rl-delay),
+      transform 0.16s var(--ease-out);
+  }
+
+  .rl-btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .rl-btn-text {
+    font-size: var(--text-md);
+    font-weight: 500;
+    color: var(--white-a40);
+    text-decoration: none;
+    transition: color 0.6s var(--ease-out) var(--rl-delay);
+  }
+
+  .rl-trust {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--white-a24);
+  }
+
+  /* Lit copy: the real site palette, with a faint shadow cast away from the
+     product (direction set in JS) and a one-off bloom as the light arrives. */
+  .is-lit .rl-logo,
+  .is-lit .rl-headline {
+    color: var(--color-text);
+  }
+  .is-lit .rl-headline {
+    text-shadow: var(--rl-sx, 0) var(--rl-sy, 2px) 18px var(--ink-a08);
+    animation: rl-bloom 1.1s var(--ease-out) var(--rl-delay) both;
+  }
+  .is-lit .rl-eyebrow { color: var(--color-accent); }
+  .is-lit .rl-subtext,
+  .is-lit .rl-btn-text,
+  .is-lit .rl-back { color: var(--color-text-body); }
+  .is-lit .rl-tag,
+  .is-lit .rl-trust,
+  .is-lit .rl-swatches-label { color: var(--color-text-muted); }
+  .is-lit .rl-btn-primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  @keyframes rl-bloom {
+    0% { text-shadow: 0 0 0 transparent; }
+    25% { text-shadow: 0 0 28px var(--rl-tint), 0 0 2px var(--white-a60); }
+    100% { text-shadow: var(--rl-sx, 0) var(--rl-sy, 2px) 18px var(--ink-a08); }
+  }
+
+  /* ===== Orb (hand) ===== */
+  .rl-hand {
+    position: relative;
+    flex: none;
+  }
+
+  .rl-orb {
+    display: block;
+    width: 64px;
+    height: 64px;
+    border: 0;
+    border-radius: var(--radius-circle);
+    padding: 0;
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    /* Without the canvas (no JS / reduced motion) the orb is drawn in CSS. */
+    background: radial-gradient(circle, var(--white) 0 12%, var(--rl-tint) 24%, color-mix(in srgb, var(--rl-tint) 30%, transparent) 42%, transparent 68%);
+  }
+
+  .rl-orb:focus-visible {
+    outline: 2px solid var(--white-a60);
+    outline-offset: 2px;
+  }
+
+  .is-engine .rl-orb { background: transparent; }
+  .is-dragging,
+  .is-dragging .rl-orb { cursor: grabbing; }
+  .is-engine.is-lit .rl-orb { pointer-events: none; }
+
+  /* ===== Hints ===== */
+  .rl-hint {
+    position: absolute;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out), transform 0.5s var(--rl-spring);
+  }
+
+  .rl-hint--throw {
+    top: calc(100% + var(--space-1));
+    right: 0;
+    color: var(--white-a60);
+    transform: translateY(-6px);
+  }
+
+  .rl-hint--throw svg {
+    margin-top: var(--space-2);
+  }
+
+  .hint-throw .rl-hint--throw {
+    opacity: 1;
+    transform: none;
+  }
+
+  .rl-hint--pull {
+    top: calc(100% + 64px);
+    right: calc(22% + 22px);
+    align-items: center;
+    color: var(--color-text-muted);
+    transform: translateX(-6px);
+  }
+
+  .hint-pull .rl-hint--pull {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ===== Stage + product mock ===== */
+  .rl-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 112px;
+  }
+
+  .rl-slot {
+    width: min(440px, 100%);
+  }
+
+  .rl-rig {
+    position: relative;
+    will-change: transform;
+  }
+
+  .rl-product {
+    --stagger: 45ms;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    filter: grayscale(1) brightness(0.42) contrast(0.85);
+    transform: rotate(-2deg) translateY(6px);
+    box-shadow: 0 24px 48px -24px var(--scrim-a80);
+    animation: rl-flicker 7s steps(1, end) infinite;
+    transition:
+      filter 0.45s var(--ease-out),
+      transform 0.5s var(--ease-out),
+      box-shadow 0.6s var(--ease-out);
+  }
+
+  .is-lit .rl-product {
+    filter: none;
+    transform: none;
+    animation: none;
+    cursor: grab;
+    touch-action: none;
+    box-shadow:
+      0 0 0 1px var(--color-border),
+      0 32px 64px -28px var(--scrim-a40),
+      0 0 120px -8px color-mix(in srgb, var(--rl-tint) 75%, transparent);
+    transition:
+      filter 0.5s var(--ease-out),
+      transform 0.9s var(--rl-spring),
+      box-shadow 0.8s var(--ease-out);
+  }
+
+  .is-pulling .rl-product { cursor: grabbing; }
+
+  /* A failing bulb: rare, short dips. */
+  @keyframes rl-flicker {
+    0%, 61%, 63%, 64%, 100% { opacity: 1; }
+    62% { opacity: 0.7; }
+    63.5% { opacity: 0.82; }
+  }
+
+  .rl-p-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .rl-p-dots {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .rl-p-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-circle);
+    background: var(--ink-a16);
+  }
+
+  .rl-p-url {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    color: var(--color-text-muted);
+  }
+
+  .rl-p-status {
+    display: inline-grid;
+    place-items: center end;
+  }
+
+  .rl-p-status > * { grid-area: 1 / 1; }
+
+  .rl-p-spin {
+    width: 14px;
+    height: 14px;
+    border-radius: var(--radius-circle);
+    border: 2px solid var(--ink-a16);
+    border-top-color: var(--ink-a60);
+    animation: rl-spin 0.9s linear infinite;
+    transition: opacity 0.3s var(--ease-out);
+  }
+
+  .rl-p-live {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    color: var(--rl-ui);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out);
+  }
+
+  .rl-p-live::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-circle);
+    background: currentColor;
+  }
+
+  .is-lit .rl-p-spin { opacity: 0; }
+  .is-lit .rl-p-live { opacity: 1; transition-delay: 0.25s; }
+
+  @keyframes rl-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .rl-p-body {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  /* Staggered parts: dim = knocked out of alignment, lit = springs into grid. */
+  .rl-p-item,
+  .rl-p-metric,
+  .rl-p-cta,
+  .rl-p-foot,
+  .rl-p-chart i {
+    transition:
+      transform 0.45s var(--ease-out),
+      background-color 0.4s var(--ease-out),
+      color 0.4s var(--ease-out),
+      height 0.45s var(--ease-out);
+  }
+
+  .is-lit :is(.rl-p-item, .rl-p-metric, .rl-p-cta, .rl-p-foot, .rl-p-chart i) {
+    transition:
+      transform 0.9s var(--rl-spring),
+      background-color 0.5s var(--ease-out),
+      color 0.5s var(--ease-out),
+      height 0.9s var(--rl-spring);
+    transition-delay: calc(80ms + var(--i, 0) * var(--stagger));
+  }
+
+  .rl-p-item {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    transform: translate(10px, 4px) rotate(-1.2deg);
+  }
+
+  .is-lit :is(.rl-p-item, .rl-p-metric, .rl-p-cta) {
+    transform: none;
+  }
+
+  .rl-p-thumb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 76px;
+    height: 76px;
+    border-radius: var(--radius-md);
+    background: var(--ink-a08);
+    overflow: hidden;
+  }
+
+  .rl-p-broken {
+    display: grid;
+    color: var(--ink-a40);
+    transition: opacity 0.3s var(--ease-out);
+  }
+
+  .rl-p-shot {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 38%, var(--white-a60) 0 14%, transparent 15%),
+      linear-gradient(160deg, color-mix(in srgb, var(--rl-tint) 70%, var(--white)), var(--rl-ui));
+    opacity: 0;
+    transform: scale(1.15);
+    transition: opacity 0.4s var(--ease-out), transform 0.9s var(--rl-spring);
+  }
+
+  .is-lit .rl-p-broken { opacity: 0; }
+  .is-lit .rl-p-shot {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.12s;
+  }
+
+  .rl-p-info {
+    display: grid;
+    gap: var(--space-1);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  .rl-p-title {
+    font-weight: 700;
+    font-size: var(--text-md);
+    color: var(--color-text);
+  }
+
+  .rl-p-price {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-body);
+  }
+
+  .rl-p-cta {
+    margin-top: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    background: var(--ink-a16);
+    color: var(--color-text-muted);
+    transform: translate(18px, 6px) rotate(2.5deg);
+  }
+
+  .is-lit .rl-p-cta {
+    background: var(--rl-ui);
+    color: var(--color-on-accent);
+  }
+
+  .rl-p-stats {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
+    align-items: end;
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--ink-a08);
+  }
+
+  .is-lit .rl-p-stats {
+    background: color-mix(in srgb, var(--rl-ui) 8%, transparent);
+    transition: background-color 0.6s var(--ease-out) 0.15s;
+  }
+
+  .rl-p-metric {
+    display: grid;
+    gap: 2px;
+    transform: translate(-8px, 6px);
+  }
+
+  .rl-p-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .rl-p-value {
+    font-weight: 800;
+    font-size: var(--text-3xl);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-danger);
+    transition: color 0.5s var(--ease-out);
+  }
+
+  .rl-p-delta {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    color: var(--color-danger);
+  }
+
+  .is-lit .rl-p-value,
+  .is-lit .rl-p-delta { color: var(--rl-ui); }
+
+  .rl-p-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-1);
+    height: 72px;
+  }
+
+  .rl-p-chart i {
+    flex: 1;
+    height: var(--d);
+    border-radius: var(--radius-2xs);
+    background: var(--ink-a24);
+    transform: rotate(var(--t));
+    transform-origin: bottom center;
+  }
+
+  .is-lit .rl-p-chart i {
+    height: var(--l);
+    transform: none;
+    background: var(--rl-ui);
+  }
+
+  .rl-p-foot {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    color: var(--color-danger);
+    transform: translateX(-6px);
+  }
+
+  .is-lit .rl-p-foot { color: var(--color-text-muted); transform: none; }
+
+  /* Two-state text: both versions share one grid cell and crossfade. */
+  .rl-swap {
+    display: inline-grid;
+  }
+
+  .rl-swap > * {
+    grid-area: 1 / 1;
+    transition: opacity 0.3s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+
+  .rl-l {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  .is-lit .rl-d {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  .is-lit .rl-l {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s;
+  }
+
+  /* ===== Cord ===== */
+  .rl-cord {
+    position: absolute;
+    top: 100%;
+    left: 78%;
+    width: 44px;
+    height: 96px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    transform: translateX(-50%);
+    cursor: grab;
+    touch-action: none;
+    visibility: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .is-lit .rl-cord { visibility: visible; }
+  .is-pulling .rl-cord { cursor: grabbing; }
+
+  .rl-cord:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+    border-radius: var(--radius-pill);
+  }
+
+  /* ===== Swatches (easter egg) ===== */
+  .rl-swatches {
+    position: absolute;
+    left: max(0px, calc(50% - 220px));
+    bottom: var(--space-8);
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .rl-swatches-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white-a24);
+    margin-right: var(--space-1);
+  }
+
+  .rl-swatch {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-circle);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .rl-swatch::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-circle);
+    background: var(--sw);
+    box-shadow: 0 0 10px var(--sw);
+    opacity: 0.55;
+    transition: opacity 0.2s var(--ease-out), transform 0.3s var(--rl-spring);
+  }
+
+  .rl-swatch[aria-pressed='true']::before {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .rl-swatch:hover::before { opacity: 1; }
+  }
+
+  .rl-swatch:focus-visible {
+    outline: 2px solid var(--white-a60);
+    outline-offset: -2px;
+  }
+
+  .rl-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ===== Reduced motion: static before/after, tap to toggle ===== */
+  .is-static .rl-room-lit {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0;
+    transition: opacity 0.2s linear;
+  }
+  .is-static.is-lit .rl-room-lit { opacity: 1; }
+
+  .is-static.is-lit .rl-orb {
+    opacity: 0.35;
+  }
+
+  .is-static .rl-product { cursor: pointer; }
+
+  /* Without the canvas, draw the cord in CSS. */
+  .is-static .rl-cord::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 72px;
+    background: var(--rl-tint);
+    transform: translateX(-50%);
+  }
+  .is-static .rl-cord::after {
+    content: '';
+    position: absolute;
+    top: 68px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-circle);
+    background: var(--rl-tint);
+    box-shadow: 0 0 12px var(--rl-tint);
+    transform: translateX(-50%);
+  }
+
+  .is-instant [data-rl-light],
+  .is-instant .rl-btn-primary,
+  .is-instant .rl-btn-text {
+    --rl-delay: 0ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rl-hero *,
+    .rl-hero *::before {
+      animation: none !important;
+      transition-duration: 0.15s !important;
+      transition-delay: 0s !important;
+      transition-property: opacity, color, background-color, filter !important;
+    }
+  }
+
+  /* ===== Layout: tablet & phone ===== */
+  @media (max-width: 900px) {
+    .rl-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-content: start;
+      padding-top: var(--space-5);
+    }
+
+    .rl-headline {
+      font-size: var(--text-3xl);
+      margin-bottom: var(--space-4);
+    }
+
+    .rl-subtext {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-5);
+    }
+
+    .rl-actions { margin-bottom: var(--space-4); }
+
+    .rl-slot { width: min(380px, 100%); }
+
+    .rl-stage { padding-bottom: 120px; }
+  }
+
+  @media (max-width: 560px) {
+    .rl-inner { padding: 0 var(--site-container-padding-mobile); }
+    .rl-grid { gap: var(--space-5); padding-top: var(--space-2); }
+    .rl-eyebrow-row { margin-bottom: var(--space-3); }
+    .rl-eyebrow { font-size: var(--text-xs); }
+    .rl-subtext { font-size: var(--text-md); line-height: 1.6; }
+    .rl-actions { margin-bottom: 0; }
+    .rl-btn-primary { padding: 12px 24px; }
+    .rl-slot { width: min(340px, 100%); }
+    .rl-tag { display: none; }
+    .rl-orb { width: 56px; height: 56px; }
+    .rl-p-thumb { width: 60px; height: 60px; }
+    .rl-p-value { font-size: var(--text-2xl); }
+    .rl-p-chart { height: 56px; }
+    .rl-trust { display: none; }
+  }
+</style>
+
+<script>
+  import { initRelight } from '../../scripts/relight/engine';
+
+  const hero = document.querySelector<HTMLElement>('[data-relight]');
+  if (hero) initRelight(hero);
+</script>
