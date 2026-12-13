@@ -1,0 +1,64 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+import RelightHero from '../../components/lab/RelightHero.astro';
+---
+
+<Layout
+  mono
+  title="Relight (lab) | Mohit Tater"
+  description="Prototype: throw the design, code and QA lights to build a product from a pencil sketch to shipped."
+  robots="noindex, nofollow"
+  agentExperience={false}
+>
+  <main id="main">
+    <RelightHero />
+
+    <section class="lab-notes">
+      <h2 class="lab-notes-title">Relight, a hero prototype</h2>
+      <p>
+        One person, three disciplines. Each light builds the next stage of a real product, Slicely: the sketch becomes a design,
+        the design becomes working code, QA checks it, and it ships.
+      </p>
+      <ul class="lab-notes-list">
+        <li><strong>Throw:</strong> drag the glowing light and flick it at the product, or click it, or press Enter or Space on it.</li>
+        <li><strong>Start over:</strong> grab the product or its cord and pull until it snaps. Enter on the cord does it for you.</li>
+        <li><strong>Sound:</strong> off by default; the toggle sits in the top bar. Phones also get a light buzz on hits and snaps.</li>
+        <li><strong>Idle:</strong> new visitors see one demo throw, then the build finishes itself so the page is never left dark. Returning visitors start shipped.</li>
+        <li><strong>Reduced motion:</strong> no darkness and no flying light; the stage list under the product switches stages directly.</li>
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .lab-notes {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-8) var(--site-container-padding) var(--space-10);
+    color: var(--color-text-body);
+    font-size: var(--text-md);
+  }
+
+  .lab-notes-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display-xs);
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+  }
+
+  .lab-notes-list {
+    margin-top: var(--space-4);
+    padding-left: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .lab-notes strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+</style>
