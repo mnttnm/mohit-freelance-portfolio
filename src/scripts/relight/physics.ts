@@ -101,6 +101,82 @@ export function clampMagnitude(v: Vec, max: number): Vec {
   return { x: (v.x / m) * max, y: (v.y / m) * max };
 }
 
+/**
+ * Squash & stretch along the direction of travel. Area is preserved
+ * (sx * sy = 1) so a fast orb reads as stretched, not inflated.
+ */
+export function stretchFor(v: Vec, speedForMax = 3200, max = 0.55): { angle: number; sx: number; sy: number } {
+  const speed = Math.hypot(v.x, v.y);
+  const s = 1 + Math.min(max, (speed / speedForMax) * max);
+  return { angle: Math.atan2(v.y, v.x), sx: s, sy: 1 / s };
+}
+
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * How far a shadow reaches, as a multiple of the light-to-edge distance, for
+ * an element floating `z` px above the page under a light `lightZ` px above it
+ * (similar triangles). Flat UI casts short offsets; a raised card casts long ones.
+ */
+export function projection(z: number, lightZ: number): number {
+  return z / Math.max(8, lightZ - z);
+}
+
+/**
+ * Shadow of an axis-aligned rect lit by a point light: the rect's back-facing
+ * edge chain plus that chain's two ends projected away from the light by
+ * factor `k` (see `projection`). The polygon covers the rect itself, so the
+ * renderer re-lights the occluder's own face afterwards. Null when the light
+ * is inside the rect.
+ */
+export function shadowPolygon(light: Vec, r: Rect, k: number): Vec[] | null {
+  if (light.x >= r.x && light.x <= r.x + r.w && light.y >= r.y && light.y <= r.y + r.h) return null;
+  const c: Vec[] = [
+    { x: r.x, y: r.y },
+    { x: r.x + r.w, y: r.y },
+    { x: r.x + r.w, y: r.y + r.h },
+    { x: r.x, y: r.y + r.h },
+  ];
+  const n: Vec[] = [
+    { x: 0, y: -1 },
+    { x: 1, y: 0 },
+    { x: 0, y: 1 },
+    { x: -1, y: 0 },
+  ];
+  const back = c.map((a, i) => {
+    const b = c[(i + 1) % 4];
+    const mx = (a.x + b.x) / 2;
+    const my = (a.y + b.y) / 2;
+    return n[i].x * (light.x - mx) + n[i].y * (light.y - my) < 0;
+  });
+  let start = back.findIndex((isBack, i) => isBack && !back[(i + 3) % 4]);
+  if (start < 0) return null;
+  const chain: Vec[] = [c[start]];
+  let i = start;
+  while (back[i]) {
+    i = (i + 1) % 4;
+    chain.push(c[i]);
+    if (i === start) break;
+  }
+  const extrude = (p: Vec): Vec => ({ x: p.x + (p.x - light.x) * k, y: p.y + (p.y - light.y) * k });
+  return [...chain, extrude(chain[chain.length - 1]), extrude(chain[0])];
+}
+
+/**
+ * Light falloff: inverse-square-ish near the source, forced to zero at the
+ * radius so overlapping lights never show a hard edge.
+ */
+export function falloff(d: number, radius: number): number {
+  if (d >= radius) return 0;
+  const t = d / radius;
+  return (1 - t * t) / (1 + 8 * t * t);
+}
+
 interface RopePoint {
   x: number;
   y: number;
